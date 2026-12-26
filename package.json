@@ -1,0 +1,27 @@
+{
+  "name": "cf-magpie-search",
+  "version": "1.1.0",
+  "repository": "github:wensa999/cf-magpie-search",
+  "description": "Aggregated web search on Cloudflare Workers: 4 scraping engines + 21 magpie-websearch providers + MCP endpoint, one-click deployable.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "npx --yes wrangler@4.177.0 dev",
+    "deploy": "npx --yes wrangler@4.177.0 deploy",
+    "check": "node --check public/app.js && node --check public/shell.js && npm test",
+    "test": "node --test \"test/*.test.mjs\"",
+    "live": "node test/live.mjs"
+  },
+  "keywords": [
+    "cloudflare-workers",
+    "mcp",
+    "web-search",
+    "magpie-websearch",
+    "searxng",
+    "ai-agent"
+  ],
+  "license": "GPL-3.0-only",
+  "engines": {
+    "node": ">=20.3.0"
+  }
+}

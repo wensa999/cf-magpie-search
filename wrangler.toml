@@ -1,0 +1,90 @@
+# cf-magpie-search — Cloudflare Worker 配置
+# 文档: https://developers.cloudflare.com/workers/wrangler/configuration/
+
+name = "cf-magpie-search"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+# redirect: "error" (used to reject upstream redirects) needs this flag
+compatibility_flags = ["fetch_redirect_error"]
+workers_dev = true
+minify = true
+keep_vars = true
+
+[assets]
+directory = "./public"
+html_handling = "none"
+
+# ============================================
+# 环境变量 (可留空, 也可以直接在 Dashboard → Settings → Variables 配置)
+# ============================================
+[vars]
+# 单个搜索源超时 (毫秒), 默认 8000
+# DEFAULT_TIMEOUT = "8000"
+
+# 结果缓存 TTL (毫秒), 默认 600000 (10 分钟), 0 = 关闭
+# CACHE_TTL = "600000"
+
+# 每个源返回条数上限, 默认 10 (1-20)
+# COUNT = "10"
+
+# 聚合结果总数上限, 默认 50
+# MAX_RESULTS = "50"
+
+# 应急/兼容令牌: 设置后 API 可用 Bearer token 访问; 未设置 KV 访问密钥时它就是登录密钥
+# TOKEN = ""
+
+# 同上 (兼容旧配置; 可选)
+# ADMIN_TOKEN = ""
+
+# 只启用这些源 (逗号分隔), 例如 "duckduckgo,brave,bocha,jina"
+# ENABLED_PROVIDERS = ""
+
+# 禁用某些源 (逗号分隔)
+# DISABLED_PROVIDERS = ""
+
+# ---- 搜索源 Key (按需填写, 不填的源不会启用) ----
+# ANYSEARCH_KEY = ""
+# BOCHA_KEY = ""
+# JINA_KEY = ""
+# KAGI_KEY = ""
+# KEENABLE_KEY = ""
+# LINKUP_KEY = ""
+# METASO_KEY = ""
+# MOONSHOT_KEY = ""
+# MOONSHOT_CN_KEY = ""
+# OLLAMA_KEY = ""
+# PARALLEL_KEY = ""
+# PERPLEXITY_KEY = ""
+# QUERIT_KEY = ""
+# SERPAPI_KEY = ""
+# SERPER_KEY = ""
+# STEPFUN_KEY = ""
+# TINYFISH_KEY = ""
+# ZAI_KEY = ""
+# ZAI_CODING_KEY = ""
+# ZHIPU_KEY = ""
+# ZHIPU_CODING_KEY = ""
+# GOOGLE_API_KEY = ""
+# GOOGLE_CX = ""
+
+# ============================================
+# KV 命名空间: 保存访问密钥哈希 (auth) 与 Web 界面写入的 Key/开关
+# 首次访问 / 时设置访问密钥，后续所有访问都需要它
+# ============================================
+[[kv_namespaces]]
+binding = "SETTINGS"
+# Wrangler can provision a namespace on first deploy. To reuse an existing
+# namespace, set id in an ignored local copy, e.g. wrangler.prod.toml.
+
+# ============================================
+# 可选: 自定义域名路由
+# ============================================
+# routes = [
+#   { pattern = "search.example.com/*", zone_name = "example.com" }
+# ]
+
+# ============================================
+# 观察性 (日志)
+# ============================================
+[observability]
+enabled = true
